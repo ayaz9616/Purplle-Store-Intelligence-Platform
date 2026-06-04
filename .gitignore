@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+
+# Node
+node_modules/
+.next/
+
+# Artifacts
+artifacts/*
+!artifacts/.gitkeep
+
+# Local data
+data/events.jsonl

@@ -1,0 +1,73 @@
+{
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore_Current",
+  "zones": [
+    {
+      "zone_id": "ENTRANCE_A",
+      "type": "threshold",
+      "camera": "CAM_1",
+      "polygon": [[2554, 1118], [2554, 950], [2604, 950], [2604, 1118]]
+    },
+    {
+      "zone_id": "ENTRANCE_B",
+      "type": "threshold",
+      "camera": "CAM_2",
+      "polygon": [[4000, 1210], [4000, 1250], [4080, 1250], [4080, 1210]]
+    },
+    {
+      "zone_id": "CASH_COUNTER",
+      "type": "billing",
+      "camera": "CAM_3",
+      "polygon": [[3000, 750], [3000, 900], [4000, 900], [4000, 750]]
+    },
+    {
+      "zone_id": "FOH_WAIT",
+      "type": "area",
+      "camera": "CAM_1",
+      "polygon": [[560, 1347], [560, 950], [3000, 950], [3000, 1347]]
+    },
+    {
+      "zone_id": "FOH_SEAT",
+      "type": "area",
+      "camera": "CAM_1",
+      "polygon": [[950, 900], [950, 600], [1250, 600], [1250, 900]]
+    },
+    {
+      "zone_id": "SKINCARE",
+      "type": "area",
+      "camera": "CAM_4",
+      "polygon": [[0, 560], [0, 2554], [560, 2554], [560, 560]]
+    },
+    {
+      "zone_id": "FRAGRANCE",
+      "type": "area",
+      "camera": "CAM_4",
+      "polygon": [[560, 0], [560, 2554], [950, 2554], [950, 0]]
+    },
+    {
+      "zone_id": "MAKEUP",
+      "type": "area",
+      "camera": "CAM_5",
+      "polygon": [[950, 0], [950, 2554], [1347, 2554], [1347, 0]]
+    },
+    {
+      "zone_id": "HAIRCARE",
+      "type": "area",
+      "camera": "CAM_5",
+      "polygon": [[1347, 0], [1347, 2554], [2000, 2554], [2000, 0]]
+    },
+    {
+      "zone_id": "TRYON_1",
+      "type": "area",
+      "camera": "CAM_2",
+      "polygon": [[2000, 900], [2000, 750], [2200, 750], [2200, 900]]
+    },
+    {
+      "zone_id": "TRYON_2",
+      "type": "area",
+      "camera": "CAM_2",
+      "polygon": [[2200, 900], [2200, 750], [2400, 750], [2400, 900]]
+    }
+  ],
+  "open_hours": {"open": "10:00", "close": "22:00"}
+}

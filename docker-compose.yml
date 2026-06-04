@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-store_intel}
+      POSTGRES_USER: ${POSTGRES_USER:-storeuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-storepass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-storeuser} -d ${POSTGRES_DB:-store_intel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://storeuser:storepass@postgres:5432/store_intel}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # BI (non-critical): default rules; LLM mode is optional and never gating
+      LLM_MODE: ${LLM_MODE:-rules} # rules | llm
+      LLM_API_BASE_URL: ${LLM_API_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./app:/app/app
+      - ./pipeline:/app/pipeline
+      - ./scripts:/app/scripts
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

@@ -1,0 +1,24 @@
+# API & DB
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+alembic==1.13.1
+
+# Production & Tooling
+structlog==24.1.0
+python-dotenv==1.0.1
+prometheus-fastapi-instrumentator==6.1.0
+
+# Testing
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx==0.27.0
+
+
+# OpenCV / Detection Pipeline
+opencv-python-headless==4.9.0.80
+numpy<2,>=1.26.4
+ultralytics==8.2.0
+lapx>=0.5.2

@@ -1,0 +1,13 @@
+{
+  "STORE_1": {
+    "CAM_1": "SKINCARE",
+    "CAM_2": "MAKEUP",
+    "CAM_3": "ENTRANCE",
+    "CAM_5": "CASH_COUNTER"
+  },
+  "STORE_2": {
+    "CAM_1": "FOH",
+    "CAM_2": "BILLING",
+    "CAM_3": "ENTRANCE"
+  }
+}

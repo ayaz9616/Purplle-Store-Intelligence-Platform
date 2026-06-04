@@ -122,3 +122,4 @@ tests/        API and pipeline tests
 - Historical trend analytics
 - Stronger POS attribution
 - Store-to-store benchmarking
+
